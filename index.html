@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Predicta Care — Smart Hospital Management</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a56db;
+  --blue-dark:#1240a8;
+  --blue-light:#e8f0fe;
+  --teal:#0d9488;
+  --white:#ffffff;
+  --gray-50:#f8fafc;
+  --gray-100:#f1f5f9;
+  --gray-200:#e2e8f0;
+  --gray-400:#94a3b8;
+  --gray-600:#475569;
+  --gray-800:#1e293b;
+  --gray-900:#0f172a;
+  --font-display:'DM Serif Display',serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--gray-800);background:var(--white);overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:72px;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--gray-200);
+  transition:box-shadow .3s
+}
+nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.nav-logo-icon svg{width:20px;height:20px;fill:white}
+.nav-logo-text{font-family:var(--font-display);font-size:20px;color:var(--gray-900)}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-link{text-decoration:none;font-size:14px;font-weight:500;color:var(--gray-600);padding:8px 14px;border-radius:8px;transition:all .2s;position:relative}
+.nav-link:hover,.nav-link.active{color:var(--blue);background:var(--blue-light)}
+.dropdown{position:relative}
+.dropdown-menu{
+  position:absolute;top:calc(100% + 8px);left:0;
+  background:white;border:1px solid var(--gray-200);
+  border-radius:12px;padding:6px;min-width:180px;
+  box-shadow:0 12px 32px rgba(0,0,0,.1);
+  opacity:0;visibility:hidden;transform:translateY(-6px);
+  transition:all .2s
+}
+.dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown-item{display:block;text-decoration:none;font-size:13px;color:var(--gray-700);padding:9px 14px;border-radius:8px;transition:all .15s}
+.dropdown-item:hover{background:var(--blue-light);color:var(--blue)}
+.chevron{display:inline-block;margin-left:4px;transition:transform .2s}
+.dropdown:hover .chevron{transform:rotate(180deg)}
+.btn-book{
+  background:var(--blue);color:white;border:none;
+  padding:10px 22px;border-radius:10px;font-family:var(--font-body);
+  font-size:14px;font-weight:600;cursor:pointer;
+  transition:all .2s;text-decoration:none
+}
+.btn-book:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(26,86,219,.3)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#e8f4ff 0%,#f0f9ff 40%,#e8f4ff 100%);
+  padding-top:72px
+}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-blob{
+  position:absolute;border-radius:50%;filter:blur(60px);opacity:.4
+}
+.hero-blob-1{width:600px;height:600px;background:#bfdbfe;top:-100px;right:-100px}
+.hero-blob-2{width:400px;height:400px;background:#a5f3fc;bottom:-50px;left:20%}
+.hero-content{position:relative;z-index:2;width:50%;padding-left:8%;padding-right:4%}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:white;border:1px solid var(--blue-light);
+  color:var(--blue);font-size:12px;font-weight:600;
+  padding:6px 14px;border-radius:999px;margin-bottom:24px;
+  letter-spacing:.05em;text-transform:uppercase
+}
+.hero-badge-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-family:var(--font-display);font-size:clamp(36px,4vw,62px);line-height:1.1;color:var(--gray-900);margin-bottom:20px}
+h1 span{color:var(--blue)}
+.hero-sub{font-size:16px;color:var(--gray-600);line-height:1.7;margin-bottom:36px;max-width:480px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{
+  background:var(--blue);color:white;border:none;
+  padding:14px 28px;border-radius:12px;font-family:var(--font-body);
+  font-size:15px;font-weight:600;cursor:pointer;
+  transition:all .2s;text-decoration:none;display:inline-block
+}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,86,219,.35)}
+.btn-outline{
+  background:white;color:var(--blue);
+  border:2px solid var(--blue);
+  padding:13px 28px;border-radius:12px;font-family:var(--font-body);
+  font-size:15px;font-weight:600;cursor:pointer;
+  transition:all .2s;text-decoration:none;display:inline-block
+}
+.btn-outline:hover{background:var(--blue-light);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:32px;margin-top:48px}
+.stat{text-align:left}
+.stat-num{font-family:var(--font-display);font-size:32px;color:var(--blue)}
+.stat-label{font-size:12px;color:var(--gray-500);margin-top:2px}
+.hero-img{
+  position:absolute;right:0;top:0;bottom:0;width:48%;
+  background:url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=900&auto=format&fit=crop&q=80') center/cover no-repeat
+}
+.hero-img::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,var(--hero-bg,#e8f4ff) 0%,transparent 30%)
+}
+.hero-img-overlay{
+  position:absolute;bottom:60px;left:-40px;
+  background:white;border-radius:16px;padding:16px 20px;
+  box-shadow:0 8px 32px rgba(0,0,0,.12);min-width:200px;
+  animation:floatCard 3s ease-in-out infinite
+}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.overlay-label{font-size:11px;color:var(--gray-400);text-transform:uppercase;letter-spacing:.06em}
+.overlay-val{font-size:22px;font-weight:700;color:var(--gray-900);margin:2px 0}
+.overlay-sub{font-size:12px;color:var(--teal);font-weight:600}
+
+/* SERVICES */
+.services{padding:80px 8%;background:white}
+.section-tag{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.section-title{font-family:var(--font-display);font-size:clamp(28px,3vw,44px);color:var(--gray-900);margin-bottom:16px}
+.section-sub{font-size:15px;color:var(--gray-600);max-width:520px;line-height:1.7}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:48px}
+.service-card{
+  background:var(--blue);color:white;
+  border-radius:20px;padding:32px;
+  position:relative;overflow:hidden;
+  transition:transform .25s,box-shadow .25s
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(26,86,219,.25)}
+.service-card::before{
+  content:'';position:absolute;bottom:-40px;right:-40px;
+  width:140px;height:140px;border-radius:50%;
+  background:rgba(255,255,255,.06)
+}
+.service-card-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.7;margin-bottom:12px}
+.service-card h3{font-family:var(--font-display);font-size:26px;margin-bottom:14px}
+.service-card p{font-size:14px;line-height:1.7;opacity:.85}
+.service-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px
+}
+.service-icon svg{width:24px;height:24px;fill:white}
+.service-card.light{background:var(--blue-light);color:var(--gray-800)}
+.service-card.light .service-card-label{opacity:.6}
+.service-card.light p{opacity:.8}
+.service-card.light .service-icon{background:rgba(26,86,219,.1)}
+.service-card.light .service-icon svg{fill:var(--blue)}
+.service-card.teal{background:var(--teal)}
+.service-card.teal:hover{box-shadow:0 16px 40px rgba(13,148,136,.25)}
+
+/* DOCTORS */
+.doctors{padding:80px 8%;background:var(--gray-50)}
+.doctors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:48px}
+.doctor-card{
+  background:white;border-radius:20px;overflow:hidden;
+  border:1px solid var(--gray-200);
+  transition:transform .25s,box-shadow .25s
+}
+.doctor-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.1)}
+.doctor-img{height:200px;background:#bfdbfe;position:relative;overflow:hidden}
+.doctor-img img{width:100%;height:100%;object-fit:cover}
+.doctor-specialty{
+  position:absolute;bottom:10px;left:10px;
+  background:var(--blue);color:white;
+  font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px
+}
+.doctor-info{padding:16px}
+.doctor-name{font-weight:700;font-size:15px;color:var(--gray-900)}
+.doctor-exp{font-size:12px;color:var(--gray-400);margin-top:2px}
+.doctor-avail{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--teal);font-weight:600}
+.avail-dot{width:7px;height:7px;background:var(--teal);border-radius:50%}
+
+/* CONTACT */
+.contact{padding:80px 8%;background:white}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:48px}
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.input-group{display:flex;flex-direction:column;gap:6px}
+.input-group label{font-size:13px;font-weight:600;color:var(--gray-600)}
+.input-group input,.input-group select,.input-group textarea{
+  border:1.5px solid var(--gray-200);border-radius:10px;
+  padding:11px 14px;font-family:var(--font-body);font-size:14px;
+  color:var(--gray-800);background:var(--gray-50);
+  transition:border-color .2s,box-shadow .2s;outline:none
+}
+.input-group input:focus,.input-group select:focus,.input-group textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(26,86,219,.1);
+  background:white
+}
+.input-group textarea{resize:vertical;min-height:100px}
+.contact-info{display:flex;flex-direction:column;gap:24px}
+.info-item{display:flex;gap:16px;align-items:flex-start}
+.info-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--blue-light);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0
+}
+.info-icon svg{width:20px;height:20px;fill:var(--blue)}
+.info-title{font-weight:700;font-size:14px;color:var(--gray-900);margin-bottom:3px}
+.info-val{font-size:13px;color:var(--gray-600);line-height:1.6}
+.hours-grid{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:13px;margin-top:8px}
+.hours-day{color:var(--gray-600)}
+.hours-time{color:var(--gray-900);font-weight:600;text-align:right}
+
+/* FOOTER */
+footer{background:var(--gray-900);color:white;padding:60px 8% 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;margin-top:12px;max-width:260px}
+.footer-col h4{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.4);margin-bottom:16px}
+.footer-link{display:block;text-decoration:none;color:rgba(255,255,255,.65);font-size:13px;margin-bottom:10px;transition:color .2s}
+.footer-link:hover{color:white}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.35)}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);
+  z-index:200;display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:all .25s;backdrop-filter:blur(4px)
+}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal{
+  background:white;border-radius:20px;padding:40px;width:90%;max-width:480px;
+  transform:scale(.94) translateY(20px);transition:transform .3s
+}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal h3{font-family:var(--font-display);font-size:26px;color:var(--gray-900);margin-bottom:6px}
+.modal-sub{font-size:14px;color:var(--gray-600);margin-bottom:28px}
+.modal-close{
+  position:absolute;top:16px;right:20px;
+  background:none;border:none;font-size:22px;cursor:pointer;color:var(--gray-400);
+  transition:color .2s
+}
+.modal-close:hover{color:var(--gray-800)}
+.modal{position:relative}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:28px;right:28px;z-index:300;
+  background:var(--teal);color:white;
+  padding:14px 22px;border-radius:12px;font-size:14px;font-weight:600;
+  opacity:0;transform:translateY(16px);transition:all .3s;
+  box-shadow:0 8px 24px rgba(0,0,0,.15)
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* SCROLL ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* DOCTOR MODAL */
+.doctor-overlay{
+  position:fixed;inset:0;background:rgba(10,22,40,.75);
+  z-index:300;display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:all .3s;backdrop-filter:blur(8px);
+  padding:20px
+}
+.doctor-overlay.open{opacity:1;visibility:visible}
+.doctor-popup{
+  background:white;border-radius:24px;width:100%;max-width:520px;
+  overflow:hidden;transform:scale(.92) translateY(20px);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 32px 80px rgba(0,0,0,.25)
+}
+.doctor-overlay.open .doctor-popup{transform:scale(1) translateY(0)}
+.doctor-popup-img{
+  width:100%;height:240px;object-fit:cover;object-position:top;
+  display:block
+}
+.doctor-popup-body{padding:28px 32px 32px}
+.doctor-popup-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.doctor-popup-name{font-family:var(--font-display);font-size:26px;color:var(--gray-900)}
+.doctor-popup-close{
+  background:var(--gray-100);border:none;border-radius:50%;
+  width:34px;height:34px;font-size:18px;cursor:pointer;
+  color:var(--gray-500);flex-shrink:0;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;margin-top:4px
+}
+.doctor-popup-close:hover{background:var(--gray-200);color:var(--gray-900)}
+.doctor-popup-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px}
+.tag-blue{background:var(--blue-light);color:var(--blue)}
+.tag-teal{background:rgba(13,148,136,.1);color:var(--teal)}
+.doctor-popup-desc{font-size:14px;color:var(--gray-600);line-height:1.75;margin-bottom:20px}
+.doctor-popup-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  margin-bottom:24px
+}
+.doc-stat{
+  background:var(--gray-50);border-radius:12px;padding:14px;text-align:center;
+  border:1px solid var(--gray-200)
+}
+.doc-stat-num{font-family:var(--font-display);font-size:22px;color:var(--blue)}
+.doc-stat-label{font-size:11px;color:var(--gray-400);margin-top:2px}
+.doctor-popup-actions{display:flex;gap:10px}
+.doctor-card{cursor:pointer}
+.doctor-card:hover .doctor-name{color:var(--blue)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-img{display:none}
+  .hero-content{width:100%;padding:0 5%}
+  .contact-grid,.footer-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 13h-2v-4H7l5-7 5 7h-4v4z"/></svg>
+    </div>
+    <span class="nav-logo-text">Predicta Care</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link active">Home</a>
+    <div class="dropdown">
+      <a href="#" class="nav-link">Pages <span class="chevron">▾</span></a>
+      <div class="dropdown-menu">
+        <a href="login.html" class="dropdown-item">User Login</a>
+        <a href="#doctors" class="dropdown-item">Doctors</a>
+        <a href="bed-availability.html" class="dropdown-item">Bed Availability</a>
+        <a href="oxygen-availability.html" class="dropdown-item">Oxygen Availability</a>
+        <a href="admin-login.html" class="dropdown-item">Admin</a>
+        <a href="doctor-login.html" class="dropdown-item">Doctor Login</a>
+      </div>
+    </div>
+    <a href="#contact" class="nav-link">Contact Us</a>
+  </div>
+  <a href="#book" class="btn-book" onclick="openModal()">Book Appointment</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+  </div>
+  <div class="hero-img">
+    <div class="hero-img-overlay">
+      <div class="overlay-label">Beds Available</div>
+      <div class="overlay-val">1,248</div>
+      <div class="overlay-sub">↑ Real-time updates</div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot"></span>Now Accepting Patients</div>
+    <h1>We Provide <span>Medical Care</span> That You Can Trust</h1>
+    <p class="hero-sub">Seamless Healthcare, Powered by Innovation — Because Every Second Counts. Our smart hospital system ensures rapid response and real-time care.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary" onclick="openModal()">Book Appointment</a>
+      <a href="bed-availability.html" class="btn-outline">Check Bed Status</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Expert Doctors</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Emergency Care</div></div>
+      <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Patient Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="fade-up">
+    <div class="section-tag">Our Services</div>
+    <h2 class="section-title">Comprehensive Care You Can Rely On</h2>
+    <p class="section-sub">From emergency response to routine checkups, we provide end-to-end healthcare services powered by modern technology.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
+      <div class="service-card-label">Critical Care</div>
+      <h3>Emergency Cases</h3>
+      <p>In moments of crisis, every second matters. Our advanced emergency care system ensures rapid response, seamless coordination, and real-time updates to save lives.</p>
+    </div>
+    <div class="service-card teal fade-up">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19a2 2 0 002 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
+      <div class="service-card-label">Compassionate Care</div>
+      <h3>Doctors Timetable</h3>
+      <p>Doctors are more than healers — they are the guiding light in every patient's darkest hour. Our smart system ensures smooth scheduling and better patient care.</p>
+    </div>
+    <div class="service-card light fade-up">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg></div>
+      <div class="service-card-label">Seamless Care Access</div>
+      <h3>Opening Hours</h3>
+      <div class="hours-grid" style="margin-top:12px">
+        <span class="hours-day" style="color:var(--gray-600)">Monday – Friday</span><span class="hours-time">8:00 – 20:00</span>
+        <span class="hours-day" style="color:var(--gray-600)">Saturday</span><span class="hours-time">9:00 – 18:00</span>
+        <span class="hours-day" style="color:var(--gray-600)">Sunday</span><span class="hours-time">10:00 – 16:00</span>
+        <span class="hours-day" style="color:var(--teal);font-weight:700">Emergency</span><span class="hours-time" style="color:var(--teal)">24 / 7</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="doctors fade-up" id="doctors">
+  <div class="section-tag">Meet Our Team</div>
+  <h2 class="section-title">Expert Doctors, Dedicated to You</h2>
+  <p class="section-sub">Our board-certified specialists bring decades of experience across all medical disciplines.</p>
+  <div class="doctors-grid">
+    <div class="doctor-card fade-up" onclick="openDoctor('arjun')">
+      <div class="doctor-img" style="background:#dbeafe">
+        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&auto=format&fit=crop&q=80" alt="Dr. Arjun Sharma"/>
+        <span class="doctor-specialty">Cardiologist</span>
+      </div>
+      <div class="doctor-info">
+        <div class="doctor-name">Dr. Arjun Sharma</div>
+        <div class="doctor-exp">15 years experience</div>
+        <div class="doctor-avail"><span class="avail-dot"></span>Available Today</div>
+      </div>
+      </div>
+    <div class="doctor-card fade-up" onclick="openDoctor('priya')">
+      <div class="doctor-img" style="background:#dbeafe">
+      <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&auto=format&fit=crop&q=80" alt="Dr. Priya Nair">
+        <span class="doctor-specialty">Neurologist</span>
+      </div>
+      <div class="doctor-info">
+        <div class="doctor-name">Dr. Priya Nair</div>
+        <div class="doctor-exp">12 years experience</div>
+        <div class="doctor-avail"><span class="avail-dot"></span>Available Today</div>
+      </div>
+    </div>
+    <div class="doctor-card fade-up" onclick="openDoctor('rahul')">
+      <div class="doctor-img" style="background:#fce7f3">
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&auto=format&fit=crop&q=80" alt="Dr. Rahul Mehta">
+        <span class="doctor-specialty">Orthopedic</span>
+      </div>
+      <div class="doctor-info">
+        <div class="doctor-name">Dr. Rahul Mehta</div>
+        <div class="doctor-exp">20 years experience</div>
+        <div class="doctor-avail"><span class="avail-dot"></span>Available Today</div>
+      </div>
+    </div>
+    <div class="doctor-card fade-up" onclick="openDoctor('ananya')">
+      <div class="doctor-img" style="background:#fef9c3">
+      <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&auto=format&fit=crop&q=80" alt="Dr. Ananya Singh">
+        <span class="doctor-specialty">Pediatrician</span>
+      </div>
+      <div class="doctor-info">
+        <div class="doctor-name">Dr. Ananya Singh</div>
+        <div class="doctor-exp">9 years experience</div>
+        <div class="doctor-avail"><span class="avail-dot"></span>Available Today</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="fade-up">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Book Your Appointment</h2>
+    <p class="section-sub">Fill out the form and our team will contact you within 24 hours to confirm your appointment.</p>
+  </div>
+  <div class="contact-grid fade-up">
+    <form class="contact-form" onsubmit="submitForm(event)">
+      <div class="form-row">
+        <div class="input-group"><label>First Name</label><input type="text" placeholder="Raj" required/></div>
+        <div class="input-group"><label>Last Name</label><input type="text" placeholder="Kumar" required/></div>
+      </div>
+      <div class="form-row">
+        <div class="input-group"><label>Phone</label><input type="tel" placeholder="+91 98765 43210" required/></div>
+        <div class="input-group"><label>Email</label><input type="email" placeholder="raj@email.com"/></div>
+      </div>
+      <div class="input-group">
+        <label>Department</label>
+        <select>
+          <option>Cardiology</option>
+          <option>Neurology</option>
+          <option>Orthopedics</option>
+          <option>Pediatrics</option>
+          <option>General Medicine</option>
+          <option>Emergency</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="input-group"><label>Preferred Date</label><input type="date"/></div>
+        <div class="input-group"><label>Preferred Time</label><input type="time"/></div>
+      </div>
+      <div class="input-group"><label>Message (optional)</label><textarea placeholder="Describe your symptoms or any special requirements…"></textarea></div>
+      <button type="submit" class="btn-primary" style="width:100%;padding:15px">Confirm Appointment</button>
+    </form>
+    <div class="contact-info">
+      <div class="info-item">
+        <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <div>
+          <div class="info-title">Address</div>
+          <div class="info-val">Apollo Hospital Road, Sector 26<br/>New Delhi – 110001, India</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg></div>
+        <div>
+          <div class="info-title">Phone</div>
+          <div class="info-val">Emergency: +91 011-2345-6789<br/>General: +91 011-9876-5432</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg></div>
+        <div>
+          <div class="info-title">Working Hours</div>
+          <div class="hours-grid">
+            <span class="hours-day">Mon – Fri</span><span class="hours-time">8:00 – 20:00</span>
+            <span class="hours-day">Saturday</span><span class="hours-time">9:00 – 18:00</span>
+            <span class="hours-day">Emergency</span><span class="hours-time">24 / 7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="text-decoration:none">
+        <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 13h-2v-4H7l5-7 5 7h-4v4z"/></svg></div>
+        <span style="font-family:var(--font-display);font-size:20px;color:white">Predicta Care</span>
+      </a>
+      <p>Smart Hospital Management — Seamless Healthcare Powered by Innovation. Because Every Second Counts.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html" class="footer-link">Home</a>
+      <a href="#doctors" class="footer-link">Doctors</a>
+      <a href="bed-availability.html" class="footer-link">Bed Availability</a>
+      <a href="oxygen-availability.html" class="footer-link">Oxygen Availability</a>
+      <a href="#contact" class="footer-link">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Patient</h4>
+      <a href="login.html" class="footer-link">User Login</a>
+      <a href="#" class="footer-link">My Records</a>
+      <a href="#" class="footer-link">Prescriptions</a>
+      <a href="#" class="footer-link">Lab Reports</a>
+    </div>
+    <div class="footer-col">
+      <h4>Admin</h4>
+      <a href="admin-login.html" class="footer-link">Admin Login</a>
+      <a href="#" class="footer-link">Staff Portal</a>
+      <a href="#" class="footer-link">Reports</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Predicta Care. All rights reserved.</span>
+    <span>Smart Hospital Management System</span>
+  </div>
+</footer>
+
+<!-- BOOK MODAL -->
+<div class="modal-overlay" id="bookModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>Book Appointment</h3>
+    <p class="modal-sub">Our team will call you back to confirm within 2 hours.</p>
+    <form style="display:flex;flex-direction:column;gap:12px" onsubmit="submitModal(event)">
+      <div class="input-group"><label>Full Name</label><input type="text" placeholder="Your full name" required/></div>
+      <div class="input-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210" required/></div>
+      <div class="input-group"><label>Department</label>
+        <select>
+          <option>General Medicine</option><option>Cardiology</option><option>Neurology</option>
+          <option>Orthopedics</option><option>Pediatrics</option><option>Emergency</option>
+        </select>
+      </div>
+      <div class="input-group">
+  <label>Select Time Slot</label>
+  <select>
+    <option>10:00 - 10:10</option>
+    <option>10:10 - 10:20</option>
+    <option>10:20 - 10:40 (20 min)</option>
+    <option>10:40 - 11:00 (20 min)</option>
+  </select>
+</div>
+      <button type="submit" class="btn-primary" style="margin-top:6px">Request Appointment</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20)
+})
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:.12})
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el))
+function openModal(){document.getElementById('bookModal').classList.add('open')}
+function closeModal(){document.getElementById('bookModal').classList.remove('open')}
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200)
+}
+function submitForm(e){e.preventDefault();showToast('✓ Appointment request sent! We\'ll confirm shortly.')}
+function submitModal(e){e.preventDefault();closeModal();showToast('✓ Request received! We\'ll call you within 2 hours.')}
+
+const doctors={
+  arjun:{
+    name:'Dr. Arjun Sharma',
+    img:'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=600&auto=format&fit=crop&q=80',
+    tags:[{label:'Cardiologist',cls:'tag-blue'},{label:'MBBS, MD, DM',cls:'tag-teal'},{label:'AIIMS Delhi',cls:'tag-blue'}],
+    desc:'Dr. Arjun Sharma is a senior interventional cardiologist with over 15 years of experience treating complex cardiac conditions. He specializes in angioplasty, stenting, and advanced heart failure management. A gold medalist from AIIMS Delhi, he has performed over 3,000 successful cardiac procedures and is renowned for his precision and patient-first approach.',
+    exp:'15+',patients:'3,200+',rating:'4.9★'
+  },
+  priya:{
+    name:'Dr. Priya Nair',
+    img:'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&auto=format&fit=crop&q=80',
+    tags:[{label:'Neurologist',cls:'tag-blue'},{label:'MBBS, DM Neuro',cls:'tag-teal'},{label:'Apollo Hospital',cls:'tag-blue'}],
+    desc:'Dr. Priya Nair is a leading neurologist specializing in epilepsy, stroke rehabilitation, and multiple sclerosis. With 12 years of clinical expertise, she has pioneered non-invasive neuro-diagnostic protocols that have reduced misdiagnosis rates by 40%. She is a passionate advocate for neurological health awareness across South Asia.',
+    exp:'12+',patients:'2,800+',rating:'4.8★'
+  },
+  rahul:{
+    name:'Dr. Rahul Mehta',
+    img:'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&auto=format&fit=crop&q=80',
+    tags:[{label:'Orthopedic',cls:'tag-blue'},{label:'MS Ortho, FRCS',cls:'tag-teal'},{label:'Fortis Hospital',cls:'tag-blue'}],
+    desc:'Dr. Rahul Mehta is one of India\'s most celebrated orthopedic surgeons with two decades of experience in joint replacement and sports medicine. He has treated national-level athletes and performed over 2,500 knee and hip replacements. His minimally invasive techniques ensure faster recovery times and superior outcomes.',
+    exp:'20+',patients:'2,500+',rating:'4.9★'
+  },
+  ananya:{
+    name:'Dr. Ananya Singh',
+    img:'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&auto=format&fit=crop&q=80',
+    tags:[{label:'Pediatrician',cls:'tag-blue'},{label:'MBBS, DCH, MD',cls:'tag-teal'},{label:'Max Hospital',cls:'tag-blue'}],
+    desc:'Dr. Ananya Singh is a compassionate pediatrician dedicated to children\'s health from newborns to adolescents. With 9 years of practice, she specializes in pediatric infectious diseases and developmental disorders. Known for her gentle bedside manner, she has helped thousands of families navigate complex childhood health challenges with care and clarity.',
+    exp:'9+',patients:'4,100+',rating:'5.0★'
+  }
+}
+function openDoctor(id){
+  const d=doctors[id]; if(!d) return;
+  document.getElementById('dp-img').src=d.img;
+  document.getElementById('dp-name').textContent=d.name;
+  document.getElementById('dp-desc').textContent=d.desc;
+  document.getElementById('dp-exp').textContent=d.exp;
+  document.getElementById('dp-patients').textContent=d.patients;
+  document.getElementById('dp-rating').textContent=d.rating;
+  const tags=document.getElementById('dp-tags');
+  tags.innerHTML=d.tags.map(t=>`<span class="tag ${t.cls}">${t.label}</span>`).join('');
+  document.getElementById('doctorOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeDoctor(){
+  document.getElementById('doctorOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDoctor();closeModal()}})
+</script>
+<div class="doctor-overlay" id="doctorOverlay" onclick="if(event.target===this)closeDoctor()">
+  <div class="doctor-popup">
+    <img class="doctor-popup-img" id="dp-img" src="" alt=""/>
+    <div class="doctor-popup-body">
+      <div class="doctor-popup-header">
+        <div class="doctor-popup-name" id="dp-name"></div>
+        <button class="doctor-popup-close" onclick="closeDoctor()">×</button>
+      </div>
+      <div class="doctor-popup-tags" id="dp-tags"></div>
+      <p class="doctor-popup-desc" id="dp-desc"></p>
+      <div class="doctor-popup-stats">
+        <div class="doc-stat"><div class="doc-stat-num" id="dp-exp"></div><div class="doc-stat-label">Years Exp.</div></div>
+        <div class="doc-stat"><div class="doc-stat-num" id="dp-patients"></div><div class="doc-stat-label">Patients</div></div>
+        <div class="doc-stat"><div class="doc-stat-num" id="dp-rating"></div><div class="doc-stat-label">Rating</div></div>
+      </div>
+      <div class="doctor-popup-actions">
+        <button class="btn-primary" style="flex:1;padding:13px;text-align:center" onclick="closeDoctor();openModal()">Book Appointment</button>
+        <button class="btn-outline" style="flex:1;padding:13px;text-align:center" onclick="closeDoctor()">View Profile</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

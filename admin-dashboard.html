@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Dashboard — Predicta Care</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a56db;--blue-dark:#1240a8;--teal:#0d9488;
+  --gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;
+  --gray-400:#94a3b8;--gray-600:#475569;--gray-800:#1e293b;--gray-900:#0f172a;
+  --font-display:'DM Serif Display',serif;--font-body:'DM Sans',sans-serif
+}
+body{font-family:var(--font-body);min-height:100vh;background:var(--gray-900);color:white}
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:10}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:34px;height:34px;background:var(--blue);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.nav-logo-icon svg{width:18px;height:18px;fill:white}
+.nav-logo-text{font-family:var(--font-display);font-size:18px;color:white}
+.nav-right{display:flex;align-items:center;gap:12px}
+.admin-badge{background:rgba(26,86,219,.2);border:1px solid rgba(26,86,219,.4);color:#93c5fd;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600}
+.logout-btn{background:rgba(248,113,113,.15);border:1px solid rgba(248,113,113,.3);color:#fca5a5;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-body);transition:all .2s}
+.logout-btn:hover{background:rgba(248,113,113,.25)}
+.container{max-width:1400px;margin:0 auto;padding:40px 5%}
+.page-title{font-family:var(--font-display);font-size:36px;margin-bottom:8px}
+.page-sub{color:rgba(255,255,255,.5);font-size:14px;margin-bottom:32px}
+
+.hospital-selector{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px;margin-bottom:28px;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.field-group{flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px}
+.field-group label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.5)}
+.field-group select{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:11px 14px;color:white;font-family:var(--font-body);font-size:14px;cursor:pointer;transition:border-color .2s;outline:none}
+.field-group select:focus{border-color:var(--teal)}
+.field-group select option{background:var(--gray-800)}
+.refresh-btn{background:var(--teal);color:white;border:none;padding:11px 24px;border-radius:10px;font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
+.refresh-btn:hover{background:#0b8074;transform:translateY(-1px);box-shadow:0 4px 14px rgba(13,148,136,.4)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px}
+.stat-label{font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.stat-num{font-family:var(--font-display);font-size:36px;color:white}
+.stat-sub{font-size:12px;color:rgba(255,255,255,.4);margin-top:4px}
+
+.tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.tab{padding:10px 20px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.tab.active{background:var(--blue);border-color:var(--blue);color:white}
+.tab:hover:not(.active){background:rgba(255,255,255,.08);color:white}
+
+.filter-bar{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.filter-select{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px 14px;color:white;font-family:var(--font-body);font-size:13px;outline:none;cursor:pointer}
+.filter-select option{background:var(--gray-800)}
+.filter-btn{background:var(--teal);border:none;border-radius:10px;padding:10px 20px;color:white;font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.filter-btn:hover{background:#0b8074}
+
+.table-wrap{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;overflow-x:auto}
+.table{width:100%;border-collapse:collapse;min-width:800px}
+.table th{background:rgba(255,255,255,.08);padding:14px 18px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.4)}
+.table td{padding:16px 18px;border-top:1px solid rgba(255,255,255,.06);font-size:13px;color:rgba(255,255,255,.85)}
+.table tr:hover td{background:rgba(255,255,255,.03)}
+.status-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700}
+.status-Pending{background:rgba(251,191,36,.15);color:#fbbf24}
+.status-Confirmed{background:rgba(74,222,128,.15);color:#4ade80}
+.status-Cancelled{background:rgba(248,113,113,.15);color:#f87171}
+.action-btn{padding:5px 12px;border-radius:7px;border:none;font-family:var(--font-body);font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;margin-right:4px}
+.confirm-btn{background:rgba(74,222,128,.15);color:#4ade80;border:1px solid rgba(74,222,128,.3)}
+.confirm-btn:hover{background:rgba(74,222,128,.25)}
+.cancel-btn{background:rgba(248,113,113,.15);color:#f87171;border:1px solid rgba(248,113,113,.3)}
+.cancel-btn:hover{background:rgba(248,113,113,.25)}
+.empty-state{text-align:center;padding:48px;color:rgba(255,255,255,.3);font-size:14px}
+.loading{text-align:center;padding:48px;color:rgba(255,255,255,.4);font-size:14px}
+
+.section-title{font-family:var(--font-display);font-size:22px;margin-top:32px;margin-bottom:16px}
+
+.hospital-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-bottom:32px}
+.hospital-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px;cursor:pointer;transition:all .2s}
+.hospital-card:hover{background:rgba(255,255,255,.08);border-color:rgba(26,86,219,.4);transform:translateY(-2px)}
+.hospital-card-name{font-weight:700;font-size:15px;margin-bottom:8px}
+.hospital-card-stats{display:flex;flex-direction:column;gap:6px}
+.hospital-card-stat{font-size:12px;color:rgba(255,255,255,.6)}
+.hospital-card-stat strong{color:white}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 13h-2v-4H7l5-7 5 7h-4v4z"/></svg></div>
+    <span class="nav-logo-text">Predicta Care</span>
+  </a>
+  <div class="nav-right">
+    <span class="admin-badge">👤 Admin</span>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-title">Admin Dashboard</div>
+  <div class="page-sub">Manage bookings, appointments & hospital resources</div>
+
+  <!-- Hospital Selector -->
+  <div class="hospital-selector">
+    <div class="field-group" style="flex: 2">
+      <label>Select Hospital</label>
+      <select id="hospital-select" onchange="loadHospitalData()">
+        <option value="">— All Hospitals —</option>
+        <option value="AIIMS New Delhi">AIIMS New Delhi</option>
+        <option value="Apollo Hospital">Apollo Hospital</option>
+        <option value="Fortis Memorial">Fortis Memorial</option>
+        <option value="Max Super Speciality">Max Super Speciality</option>
+        <option value="Safdarjung Hospital">Safdarjung Hospital</option>
+      </select>
+    </div>
+    <button class="refresh-btn" onclick="loadHospitalData()">🔄 Refresh Data</button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Bookings</div>
+      <div class="stat-num" id="stat-bookings">0</div>
+      <div class="stat-sub">Beds + Oxygen</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Appointments</div>
+      <div class="stat-num" id="stat-appointments">0</div>
+      <div class="stat-sub">All doctors</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pending Items</div>
+      <div class="stat-num" id="stat-pending">0</div>
+      <div class="stat-sub">Needs attention</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Confirmed Today</div>
+      <div class="stat-num" id="stat-confirmed">0</div>
+      <div class="stat-sub">Approved</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('bookings')">🛏️ Bookings</button>
+    <button class="tab" onclick="switchTab('appointments')">📅 Appointments</button>
+    <button class="tab" onclick="switchTab('hospitals')">🏥 Hospital Stats</button>
+  </div>
+
+  <!-- Bookings Tab -->
+  <div id="bookings-tab">
+    <div class="filter-bar">
+      <select class="filter-select" id="booking-type">
+        <option value="">All Types</option>
+        <option value="Bed">Bed</option>
+        <option value="Oxygen">Oxygen</option>
+      </select>
+      <select class="filter-select" id="booking-status">
+        <option value="">All Status</option>
+        <option value="Pending">Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+      <button class="filter-btn" onclick="loadBookings()">Filter</button>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Phone</th>
+            <th>Hospital</th>
+            <th>Type</th>
+            <th>Details</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookings-body">
+          <tr><td colspan="8" class="loading">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Appointments Tab -->
+  <div id="appointments-tab" style="display:none">
+    <div class="filter-bar">
+      <select class="filter-select" id="appt-status">
+        <option value="">All Status</option>
+        <option value="Pending">Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+      <button class="filter-btn" onclick="loadAppointments()">Filter</button>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Phone</th>
+            <th>Hospital</th>
+            <th>Doctor</th>
+            <th>Specialization</th>
+            <th>Date & Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="appointments-body">
+          <tr><td colspan="8" class="loading">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Hospital Stats Tab -->
+  <div id="hospitals-tab" style="display:none">
+    <div class="section-title">Hospital Overview</div>
+    <div class="hospital-cards" id="hospital-cards">
+      <div class="empty-state">Loading hospital data...</div>
+    </div>
+    
+    <div class="section-title">Detailed Hospital Statistics</div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Hospital</th>
+            <th>Total Bookings</th>
+            <th>Beds</th>
+            <th>Oxygen</th>
+            <th>Pending</th>
+            <th>Confirmed</th>
+            <th>Cancelled</th>
+          </tr>
+        </thead>
+        <tbody id="hospital-stats-body">
+          <tr><td colspan="7" class="loading">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:5000/api';
+
+// Auth check
+if(!localStorage.getItem('adminToken')) window.location.href = 'admin-login.html';
+
+function logout(){
+  localStorage.removeItem('adminToken');
+  window.location.href = 'admin-login.html';
+}
+
+function switchTab(tab){
+  document.getElementById('bookings-tab').style.display = tab === 'bookings' ? 'block' : 'none';
+  document.getElementById('appointments-tab').style.display = tab === 'appointments' ? 'block' : 'none';
+  document.getElementById('hospitals-tab').style.display = tab === 'hospitals' ? 'block' : 'none';
+  
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    t.classList.toggle('active', 
+      (tab==='bookings'&&i===0)||(tab==='appointments'&&i===1)||(tab==='hospitals'&&i===2)
+    );
+  });
+
+  if(tab === 'hospitals') loadHospitalStats();
+}
+
+async function loadHospitalData(){
+  await loadBookings();
+  await loadAppointments();
+}
+
+async function loadBookings(){
+  const hospital = document.getElementById('hospital-select').value;
+  const resourceType = document.getElementById('booking-type').value;
+  const status = document.getElementById('booking-status').value;
+
+  let url = `${API}/bookings?`;
+  if(hospital) url += `hospital=${encodeURIComponent(hospital)}&`;
+  if(resourceType) url += `resourceType=${resourceType}&`;
+  if(status) url += `status=${status}`;
+
+  const tbody = document.getElementById('bookings-body');
+  tbody.innerHTML = '<tr><td colspan="8" class="loading">Loading...</td></tr>';
+
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const bookings = data.bookings || [];
+
+    document.getElementById('stat-bookings').textContent = bookings.length;
+    document.getElementById('stat-pending').textContent = bookings.filter(b => b.status === 'Pending').length;
+    document.getElementById('stat-confirmed').textContent = bookings.filter(b => b.status === 'Confirmed').length;
+
+    if(bookings.length === 0){
+      tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No bookings found</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = bookings.map(b => `
+      <tr>
+        <td>${b.patientName}</td>
+        <td>${b.phone}</td>
+        <td>${b.hospital}</td>
+        <td>${b.resourceType}</td>
+        <td>${b.resourceType === 'Bed' ? b.wardType : b.oxygenCylinders + ' cylinders'}</td>
+        <td><span class="status-badge status-${b.status}">${b.status}</span></td>
+        <td>${new Date(b.bookedAt).toLocaleDateString('en-IN')}</td>
+        <td>
+          ${b.status === 'Pending' ? `
+            <button class="action-btn confirm-btn" onclick="updateBooking('${b._id}','Confirmed')">Confirm</button>
+            <button class="action-btn cancel-btn" onclick="updateBooking('${b._id}','Cancelled')">Cancel</button>
+          ` : '—'}
+        </td>
+      </tr>
+    `).join('');
+  } catch(err){
+    tbody.innerHTML = '<tr><td colspan="8" class="empty-state">Error loading data</td></tr>';
+  }
+}
+
+async function loadAppointments(){
+  const hospital = document.getElementById('hospital-select').value;
+  const status = document.getElementById('appt-status').value;
+
+  let url = `${API}/appointments?`;
+  if(hospital) url += `hospital=${encodeURIComponent(hospital)}&`;
+  if(status) url += `status=${status}`;
+
+  const tbody = document.getElementById('appointments-body');
+  tbody.innerHTML = '<tr><td colspan="8" class="loading">Loading...</td></tr>';
+
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const appointments = data.appointments || [];
+
+    document.getElementById('stat-appointments').textContent = appointments.length;
+
+    if(appointments.length === 0){
+      tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No appointments found</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = appointments.map(a => `
+      <tr>
+        <td>${a.patientName}</td>
+        <td>${a.phone}</td>
+        <td>${a.hospital}</td>
+        <td>${a.doctorName}</td>
+        <td>${a.specialization}</td>
+        <td>${a.appointmentDate} ${a.appointmentTime}</td>
+        <td><span class="status-badge status-${a.status}">${a.status}</span></td>
+        <td>
+          ${a.status === 'Pending' ? `
+            <button class="action-btn confirm-btn" onclick="updateAppointment('${a._id}','Confirmed')">Confirm</button>
+            <button class="action-btn cancel-btn" onclick="updateAppointment('${a._id}','Cancelled')">Cancel</button>
+          ` : '—'}
+        </td>
+      </tr>
+    `).join('');
+  } catch(err){
+    tbody.innerHTML = '<tr><td colspan="8" class="empty-state">Error loading data</td></tr>';
+  }
+}
+
+async function loadHospitalStats(){
+  try {
+    const res = await fetch(`${API}/bookings/stats/all`);
+    const data = await res.json();
+    const stats = data.hospitalStats || [];
+
+    // Hospital cards
+    const cardsHtml = stats.map(h => `
+      <div class="hospital-card">
+        <div class="hospital-card-name">${h._id}</div>
+        <div class="hospital-card-stats">
+          <div class="hospital-card-stat">Total: <strong>${h.totalBookings}</strong></div>
+          <div class="hospital-card-stat">Beds: <strong>${h.beds}</strong></div>
+          <div class="hospital-card-stat">Oxygen: <strong>${h.oxygen}</strong></div>
+          <div class="hospital-card-stat">Pending: <strong>${h.pending}</strong></div>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('hospital-cards').innerHTML = cardsHtml || '<div class="empty-state">No data available</div>';
+
+    // Stats table
+    const tableHtml = stats.map(h => `
+      <tr>
+        <td><strong>${h._id}</strong></td>
+        <td>${h.totalBookings}</td>
+        <td>${h.beds}</td>
+        <td>${h.oxygen}</td>
+        <td><span class="status-badge status-Pending">${h.pending}</span></td>
+        <td><span class="status-badge status-Confirmed">${h.confirmed}</span></td>
+        <td><span class="status-badge status-Cancelled">${h.cancelled}</span></td>
+      </tr>
+    `).join('');
+
+    document.getElementById('hospital-stats-body').innerHTML = tableHtml || '<tr><td colspan="7" class="empty-state">No data available</td></tr>';
+  } catch(err){
+    console.error('Error loading hospital stats:', err);
+  }
+}
+
+async function updateBooking(id, status){
+  await fetch(`${API}/bookings/${id}`, {
+    method: 'PATCH',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({status})
+  });
+  loadBookings();
+}
+
+async function updateAppointment(id, status){
+  await fetch(`${API}/appointments/${id}`, {
+    method: 'PATCH',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({status})
+  });
+  loadAppointments();
+}
+
+// Load on start
+loadHospitalData();
+</script>
+</body>
+</html>

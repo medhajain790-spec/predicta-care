@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Book Appointment — Predicta Care</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a56db;--blue-dark:#1240a8;--teal:#0d9488;
+  --gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;
+  --gray-400:#94a3b8;--gray-600:#475569;--gray-800:#1e293b;--gray-900:#0f172a;
+  --font-display:'DM Serif Display',serif;--font-body:'DM Sans',sans-serif
+}
+body{font-family:var(--font-body);min-height:100vh;background:linear-gradient(135deg,#e8f4ff 0%,#f0f9ff 50%,#e0f2fe 100%);padding:20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:white;border-radius:16px;margin-bottom:32px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:34px;height:34px;background:var(--blue);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.nav-logo-icon svg{width:18px;height:18px;fill:white}
+.nav-logo-text{font-family:var(--font-display);font-size:18px;color:var(--gray-900)}
+.back-btn{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--gray-600);font-size:13px;padding:8px 14px;border-radius:8px;border:1px solid var(--gray-200);transition:all .2s}
+.back-btn:hover{color:var(--gray-900);border-color:var(--gray-400)}
+.container{max-width:700px;margin:0 auto}
+h1{font-family:var(--font-display);font-size:36px;color:var(--gray-900);margin-bottom:8px}
+.subtitle{color:var(--gray-400);font-size:15px;margin-bottom:32px}
+.card{background:white;border-radius:24px;padding:40px;border:1px solid var(--gray-200);box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+.field{margin-bottom:4px}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--gray-600);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.field input,.field select{width:100%;border:1.5px solid var(--gray-200);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--gray-800);background:var(--gray-50);outline:none;transition:all .2s}
+.field input:focus,.field select:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 3px rgba(26,86,219,.08)}
+.field select option{color:var(--gray-800)}
+.btn{width:100%;padding:14px;border:none;border-radius:11px;background:var(--blue);color:white;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:8px}
+.btn:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 5px 16px rgba(26,86,219,.3)}
+.success-msg{display:none;background:rgba(13,148,136,.1);border:1px solid rgba(13,148,136,.3);color:var(--teal);border-radius:12px;padding:16px;text-align:center;margin-top:16px;font-weight:600}
+.err-msg{display:none;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:#dc2626;border-radius:12px;padding:16px;text-align:center;margin-top:16px;font-weight:600}
+.doctors-info{background:var(--gray-50);border-radius:12px;padding:16px;margin-bottom:20px;border:1px solid var(--gray-200)}
+.doctors-info h3{font-size:13px;font-weight:600;color:var(--gray-600);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+.doctor-chip{display:inline-block;background:white;border:1px solid var(--gray-200);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--gray-800);margin:3px;cursor:pointer;transition:all .2s}
+.doctor-chip:hover{border-color:var(--blue);color:var(--blue)}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 13h-2v-4H7l5-7 5 7h-4v4z"/></svg></div>
+    <span class="nav-logo-text">Predicta Care</span>
+  </a>
+  <a href="index.html" class="back-btn">← Back to Home</a>
+</nav>
+
+<div class="container">
+  <h1>Book Appointment</h1>
+  <p class="subtitle">Schedule your appointment with our specialist doctors</p>
+
+  <div class="doctors-info">
+    <h3>Available Doctors</h3>
+    <span class="doctor-chip" onclick="fillDoctor('DOC-1001','Dr. Arjun Sharma','AIIMS New Delhi','Cardiology')">Dr. Arjun Sharma — Cardiology (AIIMS)</span>
+    <span class="doctor-chip" onclick="fillDoctor('DOC-1002','Dr. Priya Nair','Apollo Hospital','Neurology')">Dr. Priya Nair — Neurology (Apollo)</span>
+    <span class="doctor-chip" onclick="fillDoctor('DOC-1003','Dr. Rahul Mehta','Fortis Memorial','Orthopedics')">Dr. Rahul Mehta — Orthopedics (Fortis)</span>
+    <span class="doctor-chip" onclick="fillDoctor('DOC-1004','Dr. Ananya Singh','Max Super Speciality','Pediatrics')">Dr. Ananya Singh — Pediatrics (Max)</span>
+  </div>
+
+  <div class="card">
+    <div class="form-grid">
+      <div class="field">
+        <label>Patient Name</label>
+        <input type="text" id="patientName" placeholder="Full name"/>
+      </div>
+      <div class="field">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="+91 98765 43210"/>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="you@example.com"/>
+      </div>
+      <div class="field">
+        <label>Hospital</label>
+        <select id="hospital">
+          <option value="">Select Hospital</option>
+          <option>AIIMS New Delhi</option>
+          <option>Apollo Hospital</option>
+          <option>Fortis Memorial</option>
+          <option>Max Super Speciality</option>
+          <option>Safdarjung Hospital</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Specialization</label>
+        <select id="specialization">
+          <option value="">Select Specialization</option>
+          <option>Cardiology</option>
+          <option>Neurology</option>
+          <option>Orthopedics</option>
+          <option>Pediatrics</option>
+          <option>General Medicine</option>
+          <option>Emergency</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Doctor ID</label>
+        <input type="text" id="doctorId" placeholder="e.g. DOC-1001"/>
+      </div>
+      <div class="field">
+        <label>Doctor Name</label>
+        <input type="text" id="doctorName" placeholder="Dr. Name"/>
+      </div>
+      <div class="field">
+        <label>Appointment Date</label>
+        <input type="date" id="appointmentDate"/>
+      </div>
+      <div class="field">
+        <label>Appointment Time</label>
+        <select id="appointmentTime">
+          <option value="">Select Time</option>
+          <option>9:00 AM</option>
+          <option>10:00 AM</option>
+          <option>11:00 AM</option>
+          <option>12:00 PM</option>
+          <option>2:00 PM</option>
+          <option>3:00 PM</option>
+          <option>4:00 PM</option>
+          <option>5:00 PM</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="bookAppointment()">Book Appointment</button>
+    <div class="success-msg" id="successMsg">✅ Appointment booked successfully!</div>
+    <div class="err-msg" id="errMsg">❌ Something went wrong. Please try again.</div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:5000/api';
+
+function fillDoctor(id, name, hospital, spec) {
+  document.getElementById('doctorId').value = id;
+  document.getElementById('doctorName').value = name;
+  document.getElementById('hospital').value = hospital;
+  document.getElementById('specialization').value = spec;
+}
+
+async function bookAppointment() {
+  const data = {
+    patientName: document.getElementById('patientName').value,
+    phone: document.getElementById('phone').value,
+    email: document.getElementById('email').value,
+    hospital: document.getElementById('hospital').value,
+    doctorId: document.getElementById('doctorId').value,
+    doctorName: document.getElementById('doctorName').value,
+    specialization: document.getElementById('specialization').value,
+    appointmentDate: document.getElementById('appointmentDate').value,
+    appointmentTime: document.getElementById('appointmentTime').value
+  };
+
+  if (!data.patientName || !data.phone || !data.hospital || !data.doctorId || !data.appointmentDate || !data.appointmentTime) {
+    document.getElementById('errMsg').textContent = '❌ Please fill all required fields!';
+    document.getElementById('errMsg').style.display = 'block';
+    return;
+  }
+
+  try {
+    const res = await fetch(`${API}/appointments`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    if (result.success) {
+      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('errMsg').style.display = 'none';
+      setTimeout(() => window.location.href = 'index.html', 2000);
+    } else {
+      throw new Error(result.message);
+    }
+  } catch (err) {
+    document.getElementById('errMsg').textContent = '❌ ' + err.message;
+    document.getElementById('errMsg').style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Book Bed & Oxygen — Predicta Care</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a56db;--blue-dark:#1240a8;--teal:#0d9488;--red:#f87171;
+  --gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;
+  --gray-400:#94a3b8;--gray-600:#475569;--gray-800:#1e293b;--gray-900:#0f172a;
+  --font-display:'DM Serif Display',serif;--font-body:'DM Sans',sans-serif
+}
+body{font-family:var(--font-body);min-height:100vh;background:linear-gradient(135deg,var(--gray-900) 0%,#1a1f35 100%);color:white}
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:10}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:34px;height:34px;background:var(--blue);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.nav-logo-icon svg{width:18px;height:18px;fill:white}
+.nav-logo-text{font-family:var(--font-display);font-size:18px;color:white}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-link{color:rgba(255,255,255,.7);text-decoration:none;font-size:13px;font-weight:600;transition:color .2s}
+.nav-link:hover{color:white}
+.nav-cta{background:var(--blue);color:white;padding:8px 18px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;transition:all .2s}
+.nav-cta:hover{background:var(--blue-dark);transform:translateY(-1px)}
+
+.container{max-width:1200px;margin:0 auto;padding:60px 5%}
+.page-header{text-align:center;margin-bottom:48px}
+.page-title{font-family:var(--font-display);font-size:42px;margin-bottom:12px}
+.page-sub{color:rgba(255,255,255,.6);font-size:15px}
+
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:48px}
+@media(max-width:768px){.booking-grid{grid-template-columns:1fr;gap:24px}}
+
+.booking-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:32px;backdrop-filter:blur(10px)}
+.booking-card h2{font-family:var(--font-display);font-size:24px;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.booking-card h2 .icon{font-size:28px}
+
+.form-group{margin-bottom:20px;display:flex;flex-direction:column;gap:8px}
+.form-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.5)}
+.form-input,.form-select{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;color:white;font-family:var(--font-body);font-size:14px;transition:border-color .2s,background .2s;outline:none}
+.form-input:focus,.form-select:focus{border-color:var(--teal);background:rgba(255,255,255,.12)}
+.form-input::placeholder{color:rgba(255,255,255,.3)}
+.form-select option{background:var(--gray-800);color:white}
+
+.availability-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media(max-width:768px){.availability-grid{grid-template-columns:repeat(2,1fr)}}
+.availability-card{background:rgba(26,86,219,.1);border:1px solid rgba(26,86,219,.3);border-radius:12px;padding:16px;text-align:center;cursor:pointer;transition:all .2s}
+.availability-card.selected{background:rgba(13,148,136,.15);border-color:var(--teal)}
+.availability-card-name{font-size:13px;font-weight:600;margin-bottom:8px}
+.availability-card-count{font-family:var(--font-display);font-size:24px;color:var(--blue);margin-bottom:4px}
+.availability-card.selected .availability-card-count{color:var(--teal)}
+.availability-card-sub{font-size:11px;color:rgba(255,255,255,.4)}
+
+.bed-type-selector,.oxygen-selector{margin-top:20px}
+.selector-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.5);margin-bottom:12px}
+.selector-buttons{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.selector-button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:12px 16px;color:rgba(255,255,255,.7);font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center}
+.selector-button:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:white}
+.selector-button.active{background:var(--teal);border-color:var(--teal);color:white}
+
+.quantity-selector{display:flex;align-items:center;gap:12px;margin-top:12px}
+.qty-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:white;width:36px;height:36px;border-radius:8px;font-size:16px;cursor:pointer;transition:all .2s;font-weight:700}
+.qty-btn:hover{background:rgba(255,255,255,.15)}
+.qty-display{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:12px;text-align:center;font-weight:600}
+
+.booking-btn{width:100%;background:linear-gradient(135deg,var(--teal) 0%,#059669 100%);color:white;border:none;padding:14px 24px;border-radius:12px;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:24px;text-transform:uppercase;letter-spacing:.05em}
+.booking-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(13,148,136,.4)}
+.booking-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+.availability-section{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px;margin-top:48px}
+.availability-section h3{font-family:var(--font-display);font-size:22px;margin-bottom:24px}
+.hospital-availability{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.hospital-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px}
+.hospital-name{font-weight:700;font-size:15px;margin-bottom:12px}
+.hospital-stat{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.05)}
+.hospital-stat strong{color:var(--teal)}
+
+.success-message{background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.3);border-radius:12px;padding:16px;color:#4ade80;margin-top:24px;display:none;font-size:14px}
+.error-message{background:rgba(248,113,113,.15);border:1px solid rgba(248,113,113,.3);border-radius:12px;padding:16px;color:#f87171;margin-top:24px;display:none;font-size:14px}
+
+.footer{text-align:center;padding:32px 0;color:rgba(255,255,255,.4);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:48px}
+.footer a{color:var(--teal);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 13h-2v-4H7l5-7 5 7h-4v4z"/></svg></div>
+    <span class="nav-logo-text">Predicta Care</span>
+  </a>
+  <div class="nav-links">
+    <a href="login.html" class="nav-link">Login</a>
+    <a href="bed-availability.html" class="nav-link">Bed Availability</a>
+    <a href="oxygen-availability.html" class="nav-link">Oxygen Availability</a>
+    <a href="book-appointment.html" class="nav-cta">Book Appointment</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <div class="page-title">Book Hospital Resources</div>
+    <div class="page-sub">Reserve beds and oxygen cylinders from top hospitals near you</div>
+  </div>
+
+  <div class="booking-grid">
+    <!-- Book Bed -->
+    <div class="booking-card">
+      <h2><span class="icon">🛏️</span> Book a Bed</h2>
+      
+      <form id="bed-form" onsubmit="handleBedBooking(event)">
+        <div class="form-group">
+          <label class="form-label">Patient Name *</label>
+          <input type="text" class="form-input" id="bed-patient-name" placeholder="Enter your full name" required/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <input type="tel" class="form-input" id="bed-phone" placeholder="+91 XXXXX XXXXX" required/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Hospital *</label>
+          <select class="form-select" id="bed-hospital" onchange="loadBedAvailability()" required>
+            <option value="">— Choose Hospital —</option>
+            <option value="AIIMS New Delhi">AIIMS New Delhi</option>
+            <option value="Apollo Hospital">Apollo Hospital</option>
+            <option value="Fortis Memorial">Fortis Memorial</option>
+            <option value="Max Super Speciality">Max Super Speciality</option>
+            <option value="Safdarjung Hospital">Safdarjung Hospital</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="bed-availability-group" style="display:none">
+          <label class="form-label">Available Beds</label>
+          <div class="availability-grid" id="bed-availability"></div>
+        </div>
+
+        <div class="bed-type-selector">
+          <div class="selector-title">Select Bed Type</div>
+          <div class="selector-buttons">
+            <button type="button" class="selector-button" onclick="selectBedType('General')">General</button>
+            <button type="button" class="selector-button" onclick="selectBedType('ICU')">ICU</button>
+            <button type="button" class="selector-button" onclick="selectBedType('Ventilator')">Ventilator</button>
+          </div>
+          <input type="hidden" id="selected-bed-type" value=""/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email (Optional)</label>
+          <input type="email" class="form-input" id="bed-email" placeholder="your@email.com"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Additional Notes</label>
+          <input type="text" class="form-input" id="bed-notes" placeholder="Any special requirements..."/>
+        </div>
+
+        <button type="submit" class="booking-btn">🔗 Book Bed Now</button>
+        <div class="success-message" id="bed-success"></div>
+        <div class="error-message" id="bed-error"></div>
+      </form>
+    </div>
+
+    <!-- Book Oxygen -->
+    <div class="booking-card">
+      <h2><span class="icon">💨</span> Book Oxygen</h2>
+      
+      <form id="oxygen-form" onsubmit="handleOxygenBooking(event)">
+        <div class="form-group">
+          <label class="form-label">Patient Name *</label>
+          <input type="text" class="form-input" id="oxygen-patient-name" placeholder="Enter your full name" required/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <input type="tel" class="form-input" id="oxygen-phone" placeholder="+91 XXXXX XXXXX" required/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Hospital *</label>
+          <select class="form-select" id="oxygen-hospital" onchange="loadOxygenAvailability()" required>
+            <option value="">— Choose Hospital —</option>
+            <option value="AIIMS New Delhi">AIIMS New Delhi</option>
+            <option value="Apollo Hospital">Apollo Hospital</option>
+            <option value="Fortis Memorial">Fortis Memorial</option>
+            <option value="Max Super Speciality">Max Super Speciality</option>
+            <option value="Safdarjung Hospital">Safdarjung Hospital</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="oxygen-availability-group" style="display:none">
+          <label class="form-label">Available Oxygen Resources</label>
+          <div class="availability-grid" id="oxygen-availability"></div>
+        </div>
+
+        <div class="oxygen-selector">
+          <div class="selector-title">Select Oxygen Type</div>
+          <div class="selector-buttons">
+            <button type="button" class="selector-button" onclick="selectOxygenType('Cylinders')">Cylinders</button>
+            <button type="button" class="selector-button" onclick="selectOxygenType('Concentrator')">Concentrator</button>
+            <button type="button" class="selector-button" onclick="selectOxygenType('Liquid')">Liquid O₂</button>
+          </div>
+          <input type="hidden" id="selected-oxygen-type" value=""/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Quantity Required</label>
+          <div class="quantity-selector">
+            <button type="button" class="qty-btn" onclick="decreaseQty()">−</button>
+            <div class="qty-display"><span id="qty-display">1</span> <span id="qty-unit">Cylinder</span></div>
+            <button type="button" class="qty-btn" onclick="increaseQty()">+</button>
+          </div>
+          <input type="hidden" id="oxygen-quantity" value="1"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email (Optional)</label>
+          <input type="email" class="form-input" id="oxygen-email" placeholder="your@email.com"/>
+        </div>
+
+        <button type="submit" class="booking-btn">🔗 Book Oxygen Now</button>
+        <div class="success-message" id="oxygen-success"></div>
+        <div class="error-message" id="oxygen-error"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hospital Availability Overview -->
+  <div class="availability-section">
+    <h3>Hospital Resources Availability</h3>
+    <div class="hospital-availability" id="hospital-overview">
+      <div style="grid-column:1/-1;text-align:center;color:rgba(255,255,255,.4);padding:32px">
+        Loading hospital data...
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="footer">
+    <p>📞 Emergency? Call our hotline: <strong>+91 1234-567-890</strong></p>
+    <p style="margin-top:12px">© 2025 Predicta Care. All rights reserved. | <a href="index.html">Privacy Policy</a></p>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:5000/api';
+
+let selectedBedType = '';
+let selectedOxygenType = '';
+let oxygenQuantity = 1;
+
+// Load bed availability
+async function loadBedAvailability() {
+  const hospital = document.getElementById('bed-hospital').value;
+  if(!hospital) return;
+
+  try {
+    const res = await fetch(`${API}/hospitals/${encodeURIComponent(hospital)}/availability`);
+    const data = await res.json();
+    
+    if(data.success && data.hospital) {
+      const beds = data.hospital.beds;
+      const html = `
+        <div class="availability-card" onclick="selectBedCard(this, 'General', ${beds.general.available})">
+          <div class="availability-card-name">General</div>
+          <div class="availability-card-count">${beds.general.available}</div>
+          <div class="availability-card-sub">of ${beds.general.total} available</div>
+        </div>
+        <div class="availability-card" onclick="selectBedCard(this, 'ICU', ${beds.icu.available})">
+          <div class="availability-card-name">ICU</div>
+          <div class="availability-card-count">${beds.icu.available}</div>
+          <div class="availability-card-sub">of ${beds.icu.total} available</div>
+        </div>
+        <div class="availability-card" onclick="selectBedCard(this, 'Ventilator', ${beds.ventilator.available})">
+          <div class="availability-card-name">Ventilator</div>
+          <div class="availability-card-count">${beds.ventilator.available}</div>
+          <div class="availability-card-sub">of ${beds.ventilator.total} available</div>
+        </div>
+      `;
+      document.getElementById('bed-availability').innerHTML = html;
+      document.getElementById('bed-availability-group').style.display = 'flex';
+    }
+  } catch(err) {
+    console.error('Error loading bed availability:', err);
+  }
+}
+
+// Load oxygen availability
+async function loadOxygenAvailability() {
+  const hospital = document.getElementById('oxygen-hospital').value;
+  if(!hospital) return;
+
+  try {
+    const res = await fetch(`${API}/hospitals/${encodeURIComponent(hospital)}/availability`);
+    const data = await res.json();
+    
+    if(data.success && data.hospital) {
+      const oxygen = data.hospital.oxygen;
+      const html = `
+        <div class="availability-card" onclick="selectOxygenCard(this, 'Cylinders', ${oxygen.cylinders.available})">
+          <div class="availability-card-name">Cylinders</div>
+          <div class="availability-card-count">${oxygen.cylinders.available}</div>
+          <div class="availability-card-sub">of ${oxygen.cylinders.total} available</div>
+        </div>
+        <div class="availability-card" onclick="selectOxygenCard(this, 'Concentrator', ${oxygen.concentrators.available})">
+          <div class="availability-card-name">Concentrator</div>
+          <div class="availability-card-count">${oxygen.concentrators.available}</div>
+          <div class="availability-card-sub">of ${oxygen.concentrators.total} available</div>
+        </div>
+        <div class="availability-card" onclick="selectOxygenCard(this, 'Liquid', ${oxygen.liquidOxygen.available})">
+          <div class="availability-card-name">Liquid O₂</div>
+          <div class="availability-card-count">${oxygen.liquidOxygen.available}</div>
+          <div class="availability-card-sub">of ${oxygen.liquidOxygen.total} available</div>
+        </div>
+      `;
+      document.getElementById('oxygen-availability').innerHTML = html;
+      document.getElementById('oxygen-availability-group').style.display = 'flex';
+    }
+  } catch(err) {
+    console.error('Error loading oxygen availability:', err);
+  }
+}
+
+function selectBedType(type) {
+  selectedBedType = type;
+  document.querySelectorAll('.bed-type-selector .selector-button').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent === type);
+  });
+}
+
+function selectOxygenType(type) {
+  selectedOxygenType = type;
+  document.querySelectorAll('.oxygen-selector .selector-button').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent === type);
+  });
+}
+
+function selectBedCard(element, type, available) {
+  if(available === 0) return;
+  document.querySelectorAll('#bed-availability .availability-card').forEach(e => e.classList.remove('selected'));
+  element.classList.add('selected');
+}
+
+function selectOxygenCard(element, type, available) {
+  if(available === 0) return;
+  document.querySelectorAll('#oxygen-availability .availability-card').forEach(e => e.classList.remove('selected'));
+  element.classList.add('selected');
+}
+
+function increaseQty() {
+  oxygenQuantity = Math.min(oxygenQuantity + 1, 10);
+  updateQtyDisplay();
+}
+
+function decreaseQty() {
+  oxygenQuantity = Math.max(oxygenQuantity - 1, 1);
+  updateQtyDisplay();
+}
+
+function updateQtyDisplay() {
+  document.getElementById('oxygen-quantity').value = oxygenQuantity;
+  document.getElementById('qty-display').textContent = oxygenQuantity;
+}
+
+async function handleBedBooking(e) {
+  e.preventDefault();
+  
+  if(!selectedBedType) {
+    showError('bed-error', 'Please select a bed type');
+    return;
+  }
+
+  const booking = {
+    patientName: document.getElementById('bed-patient-name').value,
+    phone: document.getElementById('bed-phone').value,
+    email: document.getElementById('bed-email').value,
+    hospital: document.getElementById('bed-hospital').value,
+    resourceType: 'Bed',
+    wardType: selectedBedType
+  };
+
+  try {
+    const res = await fetch(`${API}/bookings`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(booking)
+    });
+    const data = await res.json();
+    
+    if(data.success) {
+      showSuccess('bed-success', `✅ Bed booking confirmed! Reference: ${data.booking._id.slice(0,8)}`);
+      document.getElementById('bed-form').reset();
+      selectedBedType = '';
+      document.querySelectorAll('.bed-type-selector .selector-button').forEach(btn => btn.classList.remove('active'));
+      setTimeout(() => document.getElementById('bed-availability-group').style.display = 'none', 500);
+    } else {
+      showError('bed-error', data.message || 'Booking failed');
+    }
+  } catch(err) {
+    showError('bed-error', err.message);
+  }
+}
+
+async function handleOxygenBooking(e) {
+  e.preventDefault();
+  
+  if(!selectedOxygenType) {
+    showError('oxygen-error', 'Please select an oxygen type');
+    return;
+  }
+
+  const booking = {
+    patientName: document.getElementById('oxygen-patient-name').value,
+    phone: document.getElementById('oxygen-phone').value,
+    email: document.getElementById('oxygen-email').value,
+    hospital: document.getElementById('oxygen-hospital').value,
+    resourceType: 'Oxygen',
+    oxygenCylinders: oxygenQuantity,
+    wardType: selectedOxygenType
+  };
+
+  try {
+    const res = await fetch(`${API}/bookings`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(booking)
+    });
+    const data = await res.json();
+    
+    if(data.success) {
+      showSuccess('oxygen-success', `✅ Oxygen booking confirmed! Reference: ${data.booking._id.slice(0,8)}`);
+      document.getElementById('oxygen-form').reset();
+      selectedOxygenType = '';
+      oxygenQuantity = 1;
+      updateQtyDisplay();
+      document.querySelectorAll('.oxygen-selector .selector-button').forEach(btn => btn.classList.remove('active'));
+      setTimeout(() => document.getElementById('oxygen-availability-group').style.display = 'none', 500);
+    } else {
+      showError('oxygen-error', data.message || 'Booking failed');
+    }
+  } catch(err) {
+    showError('oxygen-error', err.message);
+  }
+}
+
+function showSuccess(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 5000);
+}
+
+function showError(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = '❌ ' + msg;
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 5000);
+}
+
+// Load hospital overview
+async function loadHospitalOverview() {
+  try {
+    const res = await fetch(`${API}/hospitals/availability`);
+    const data = await res.json();
+    
+    if(data.success && data.hospitals) {
+      const html = data.hospitals.map(h => `
+        <div class="hospital-card">
+          <div class="hospital-name">${h.hospitalName}</div>
+          <div class="hospital-stat">
+            <span>General Beds:</span>
+            <strong>${h.beds.general.available}/${h.beds.general.total}</strong>
+          </div>
+          <div class="hospital-stat">
+            <span>ICU Beds:</span>
+            <strong>${h.beds.icu.available}/${h.beds.icu.total}</strong>
+          </div>
+          <div class="hospital-stat">
+            <span>Ventilators:</span>
+            <strong>${h.beds.ventilator.available}/${h.beds.ventilator.total}</strong>
+          </div>
+          <div class="hospital-stat">
+            <span>O₂ Cylinders:</span>
+            <strong>${h.oxygen.cylinders.available}/${h.oxygen.cylinders.total}</strong>
+          </div>
+          <div class="hospital-stat">
+            <span>Concentrators:</span>
+            <strong>${h.oxygen.concentrators.available}/${h.oxygen.concentrators.total}</strong>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('hospital-overview').innerHTML = html;
+    }
+  } catch(err) {
+    console.error('Error loading hospital overview:', err);
+  }
+}
+
+// Load on page load
+window.addEventListener('load', loadHospitalOverview);
+</script>
+</body>
+</html>
